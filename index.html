@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizFlow - Test Your Knowledge</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#" class="logo" id="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h2>Quiz<span>Flow</span></h2>
+            </a>
+
+            <nav class="nav-links">
+                <button id="home-btn" class="nav-btn active">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </button>
+
+                <button id="leaderboard-btn" class="nav-btn">
+                    <i class="fa-solid fa-trophy"></i>
+                    Leaderboard
+                </button>
+
+                <button id="history-btn" class="nav-btn">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    History
+                </button>
+            </nav>
+
+            <button id="theme-btn" class="icon-btn" aria-label="Change theme">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Home Screen -->
+        <section id="home-screen" class="screen">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-bolt"></i>
+                        Learn. Play. Improve.
+                    </div>
+
+                    <h1>
+                        Challenge Your Mind.
+                        <span>Level Up Your Knowledge.</span>
+                    </h1>
+
+                    <p>
+                        Explore exciting quizzes, test your knowledge
+                        and challenge yourself to achieve a better score.
+                    </p>
+
+                    <button id="explore-btn" class="primary-btn">
+                        Start Playing
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+                <div class="hero-art">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+
+            </div>
+
+            <!-- Player Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <p>Quizzes Played</p>
+                        <h2 id="total-quizzes">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon yellow">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <p>Best Score</p>
+                        <h2 id="best-score">0%</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <p>Average Accuracy</p>
+                        <h2 id="average-score">0%</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <p>Correct Answers</p>
+                        <h2 id="total-correct">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Quiz Categories -->
+            <section id="categories-section">
+
+                <div class="section-heading">
+                    <h2>Explore Categories</h2>
+                    <p>Choose a topic and test your knowledge.</p>
+                </div>
+
+                <div class="category-grid">
+
+                    <button class="category-card selected" data-category="9">
+                        <div class="category-icon purple">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3>General Knowledge</h3>
+                        <p>Explore facts from around the world.</p>
+                        <span class="category-tag">General</span>
+                    </button>
+
+                    <button class="category-card" data-category="18">
+                        <div class="category-icon blue">
+                            <i class="fa-solid fa-desktop"></i>
+                        </div>
+                        <h3>Computer Science</h3>
+                        <p>Test your computer knowledge.</p>
+                        <span class="category-tag">Technology</span>
+                    </button>
+
+                    <button class="category-card" data-category="programming">
+                        <div class="category-icon green">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3>Programming</h3>
+                        <p>HTML, CSS, JavaScript and coding.</p>
+                        <span class="category-tag">Development</span>
+                    </button>
+
+                    <button class="category-card" data-category="17">
+                        <div class="category-icon yellow">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                        <h3>Science & Nature</h3>
+                        <p>Discover science and the natural world.</p>
+                        <span class="category-tag">Science</span>
+                    </button>
+
+                    <button class="category-card" data-category="21">
+                        <div class="category-icon orange">
+                            <i class="fa-solid fa-football"></i>
+                        </div>
+                        <h3>Sports</h3>
+                        <p>Challenge your sports knowledge.</p>
+                        <span class="category-tag">Sports</span>
+                    </button>
+
+                    <button class="category-card" data-category="23">
+                        <div class="category-icon pink">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <h3>History</h3>
+                        <p>Explore important historical events.</p>
+                        <span class="category-tag">History</span>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Quiz Settings -->
+            <section class="settings-card">
+
+                <div class="section-heading">
+                    <h2>Customize Your Quiz</h2>
+                    <p>Select your preferred quiz settings.</p>
+                </div>
+
+                <div class="settings-grid">
+
+                    <div class="setting-group">
+                        <label for="player-name">Your Name</label>
+                        <input type="text" id="player-name"
+                            placeholder="Enter your name" maxlength="30">
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="difficulty">Difficulty Level</label>
+
+                        <select id="difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="question-count">Number of Questions</label>
+
+                        <select id="question-count">
+                            <option value="5">5 Questions</option>
+                            <option value="10" selected>10 Questions</option>
+                            <option value="15">15 Questions</option>
+                            <option value="20">20 Questions</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="time-limit">Time Per Question</label>
+
+                        <select id="time-limit">
+                            <option value="15">15 Seconds</option>
+                            <option value="30" selected>30 Seconds</option>
+                            <option value="60">60 Seconds</option>
+                            <option value="0">No Timer</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button id="start-quiz-btn" class="primary-btn">
+                    <i class="fa-solid fa-play"></i>
+                    Start Quiz
+                </button>
+
+            </section>
+
+        </section>
+
+        <!-- Loading Screen -->
+        <section id="loading-screen" class="screen" hidden>
+            <div class="loading-card">
+                <div class="loader"></div>
+                <h2>Preparing Your Quiz...</h2>
+                <p>Getting questions ready for you.</p>
+            </div>
+        </section>
+
+        <!-- Error Screen -->
+        <section id="error-screen" class="screen" hidden>
+            <div class="empty-state">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <h2>Something went wrong</h2>
+                <p id="error-message">Unable to load questions.</p>
+
+                <button id="retry-btn" class="primary-btn">
+                    Try Again
+                </button>
+
+                <button id="error-home-btn" class="secondary-btn">
+                    Back to Home
+                </button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="screen" hidden>
+
+            <div class="quiz-header">
+
+                <div>
+                    <span id="quiz-category" class="quiz-badge">
+                        General Knowledge
+                    </span>
+                    <h2>Quiz Challenge</h2>
+                </div>
+
+                <button id="quit-btn" class="secondary-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                    Quit Quiz
+                </button>
+
+            </div>
+
+            <div class="quiz-info">
+
+                <span id="question-number">Question 1 of 10</span>
+
+                <div class="timer" id="timer-box">
+                    <i class="fa-solid fa-clock"></i>
+                    <span id="timer">30s</span>
+                </div>
+
+                <span id="live-score">Score: 0</span>
+
+            </div>
+
+            <div class="progress-bar">
+                <div id="quiz-progress" class="progress-fill"></div>
+            </div>
+
+            <div class="question-card">
+
+                <span id="question-difficulty" class="difficulty-badge">
+                    Easy
+                </span>
+
+                <h2 id="question-text">
+                    Question will appear here.
+                </h2>
+
+                <div id="options-container" class="options-container">
+                    <!-- Options added using JavaScript -->
+                </div>
+
+                <div id="answer-feedback" class="answer-feedback"
+                    aria-live="polite" hidden>
+                </div>
+
+                <div class="question-footer">
+
+                    <button id="skip-btn" class="secondary-btn">
+                        Skip Question
+                    </button>
+
+                    <button id="next-btn" class="primary-btn" disabled>
+                        Next Question
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen" hidden>
+
+            <div class="result-card">
+
+                <div class="result-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <h1>Quiz Completed!</h1>
+                <p id="result-message">Great effort!</p>
+
+                <div class="score-circle" id="score-circle">
+                    <div class="score-inner">
+                        <h2 id="final-percentage">0%</h2>
+                        <span>Your Score</span>
+                    </div>
+                </div>
+
+                <div class="result-stats">
+
+                    <div class="result-stat">
+                        <i class="fa-solid fa-list-check"></i>
+                        <h3 id="result-total">0</h3>
+                        <p>Total Questions</p>
+                    </div>
+
+                    <div class="result-stat correct">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h3 id="result-correct">0</h3>
+                        <p>Correct</p>
+                    </div>
+
+                    <div class="result-stat incorrect">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                        <h3 id="result-wrong">0</h3>
+                        <p>Incorrect</p>
+                    </div>
+
+                    <div class="result-stat">
+                        <i class="fa-solid fa-forward"></i>
+                        <h3 id="result-skipped">0</h3>
+                        <p>Skipped</p>
+                    </div>
+
+                </div>
+
+                <div class="result-actions">
+
+                    <button id="play-again-btn" class="primary-btn">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        Play Again
+                    </button>
+
+                    <button id="review-btn" class="secondary-btn">
+                        <i class="fa-solid fa-eye"></i>
+                        Review Answers
+                    </button>
+
+                    <button id="result-home-btn" class="secondary-btn">
+                        <i class="fa-solid fa-house"></i>
+                        Home
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="review-section" class="review-section" hidden>
+
+                <div class="section-heading">
+                    <h2>Answer Review</h2>
+                    <p>Learn from your mistakes.</p>
+                </div>
+
+                <div id="review-container"></div>
+
+            </div>
+
+        </section>
+
+        <!-- Leaderboard Screen -->
+        <section id="leaderboard-screen" class="screen" hidden>
+
+            <div class="section-heading">
+                <h1>
+                    <i class="fa-solid fa-trophy"></i>
+                    Leaderboard
+                </h1>
+                <p>Top scores saved on this device.</p>
+            </div>
+
+            <div class="table-card">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Category</th>
+                                <th>Difficulty</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaderboard-body">
+                            <!-- Scores added using JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="leaderboard-empty" class="empty-state">
+                    <i class="fa-solid fa-trophy"></i>
+                    <h3>No scores yet</h3>
+                    <p>Complete a quiz to get your first score.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- History Screen -->
+        <section id="history-screen" class="screen" hidden>
+
+            <div class="history-header">
+
+                <div class="section-heading">
+                    <h1>Quiz History</h1>
+                    <p>Track your previous quiz attempts.</p>
+                </div>
+
+                <button id="clear-history-btn" class="danger-btn">
+                    <i class="fa-solid fa-trash"></i>
+                    Clear History
+                </button>
+
+            </div>
+
+            <div id="history-container"></div>
+
+            <div id="history-empty" class="empty-state">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <h3>No quiz history</h3>
+                <p>Your completed quizzes will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h2>Quiz<span>Flow</span></h2>
+                <p>Learn something new every day.</p>
+            </div>
+
+            <a href="https://github.com/NeerajMakhija32"
+                target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub profile">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 QuizFlow. All rights reserved.</p>
+            <p>Developed by <span>Neeraj Makhija</span></p>
+        </div>
+
+    </footer>
+
+    <div id="toast-container" class="toast-container"
+        aria-live="polite"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
